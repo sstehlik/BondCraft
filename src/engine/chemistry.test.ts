@@ -618,6 +618,16 @@ describe('level catalogue', () => {
       expect(level.summary.length, level.name).toBeGreaterThan(60)
       expect(level.keyFacts.length, level.name).toBeGreaterThanOrEqual(2)
       expect(level.externalLinks.length, level.name).toBeGreaterThanOrEqual(2)
+      const pubChemLink = level.externalLinks[0]
+      const referenceName = pubChemLink?.label.replace('PubChem — ', '')
+      expect(level.externalLinks).toContainEqual({
+        label: `PubChem 3D conformer — ${referenceName}`,
+        url: `${pubChemLink?.url}#section=3D-Conformer`,
+      })
+      expect(level.externalLinks).toContainEqual({
+        label: `MolView — Search ${referenceName}`,
+        url: 'https://app.molview.com/',
+      })
       if (level.commonName !== null) {
         expect(level.commonName.length, level.name).toBeGreaterThan(1)
       }

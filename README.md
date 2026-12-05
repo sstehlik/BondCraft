@@ -77,8 +77,11 @@ The 50-molecule campaign is organized into seven modules:
 
 Each level includes IUPAC/common names, formula, functional group, category,
 summary, key facts, and external reference links. Open the **Molecule info** tab
-in the inspector to browse the reference shelf: PubChem compound pages and
-LibreTexts Organic Chemistry. External links open in a new tab with
+in the inspector to browse the reference shelf: PubChem compound and 3D
+conformer pages, MolView's interactive 3D viewer, and LibreTexts Organic
+Chemistry. The PubChem 3D link opens the selected compound's conformer when
+available. MolView opens its search; search for the molecule by name to load
+and rotate its 3D model. External links open in a new tab with
 `noopener noreferrer`.
 
 ## Bench controls
