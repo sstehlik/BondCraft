@@ -29,6 +29,8 @@ npm run preview
 
 ### Use the ZIP distribution
 
+Download the latest packaged app: [BondCraft-Release.zip](./BondCraft-Release.zip).
+
 1. Extract the ZIP.
 2. On Windows or macOS, install Node.js 20.19 or newer, or 22.12 or newer.
 3. Open a terminal in the extracted folder and run:
