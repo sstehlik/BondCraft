@@ -34,9 +34,12 @@ npm run preview
 3. Open a terminal in the extracted folder and run:
    ```bash
    npm install
+   npm run build
    npm run preview
    ```
 4. Open the printed local address in a browser.
+
+`npm run build` creates the `dist` folder required by the preview server.
 
 To use it on Android or another phone on the same Wi-Fi network:
 
