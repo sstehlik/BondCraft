@@ -1,9 +1,9 @@
 # BondCraft
 
 A playable, high-school organic chemistry game built around a fast 2D molecular
-bench. Work through 14 molecules in strict sequence, check each graph against the
-target, and chase a three-star par. Every tested molecule stays open for free
-replay.
+bench. Work through 50 molecules across seven organic chemistry modules in
+strict sequence, check each graph against the target, and chase a three-star
+par. Every tested molecule stays open for free replay.
 
 No backend, no login, no 3D engine — just a crisp SVG builder with local
 validation and saved campaign progress.
@@ -28,7 +28,7 @@ npm run preview
 ### Use the ZIP distribution
 
 1. Extract the ZIP.
-2. On Windows or macOS, install Node.js 20 or newer.
+2. On Windows or macOS, install Node.js 20.19 or newer, or 22.12 or newer.
 3. Open a terminal in the extracted folder and run:
    ```bash
    npm install
@@ -56,33 +56,22 @@ Players start with **Methane** as the only active challenge.
 - Progress is stored locally as `testedIds` plus best star scores. Legacy v1
   saves are migrated automatically.
 
-### Alkanes
-1. Methane — CH₄
-2. Ethane — C₂H₆
-3. Propane — C₃H₈
+The 50-molecule campaign is organized into seven modules:
 
-### Alkenes & alkynes
-4. Ethene — C₂H₄
-5. Propene — C₃H₆
-6. Ethyne — C₂H₂
-
-### Haloalkanes
-7. Chloroethane — C₂H₅Cl
-
-### Alcohols & ethers
-8. Ethanol — C₂H₆O
-9. Dimethyl Ether — C₂H₆O (isomer of ethanol)
-
-### Aldehydes & ketones
-10. Ethanal — C₂H₄O
-11. Propanone — C₃H₆O
-
-### Carboxylic acids & esters
-12. Ethanoic Acid — C₂H₄O₂
-13. Methyl Methanoate — C₂H₄O₂ (isomer of ethanoic acid)
-
-### Amines
-14. Methanamine — CH₅N
+- **Alkanes (8):** Methane, Ethane, Propane, Butane, 2-Methylpropane,
+  Pentane, 2-Methylbutane, 2,2-Dimethylpropane.
+- **Alkenes & Alkynes (8):** Ethene, Propene, But-1-ene, But-2-ene,
+  2-Methylpropene, Ethyne, Propyne, But-1-yne.
+- **Haloalkanes (7):** Chloromethane, Dichloromethane, Trichloromethane,
+  Tetrachloromethane, Chloroethane, 1-Chloropropane, 2-Chloropropane.
+- **Alcohols & Ethers (9):** Methanol, Ethanol, Propan-1-ol, Propan-2-ol,
+  Butan-1-ol, Butan-2-ol, Dimethyl Ether, Ethyl Methyl Ether, Diethyl Ether.
+- **Aldehydes & Ketones (7):** Methanal, Ethanal, Propanal, Butanal,
+  Propanone, Butan-2-one, Pentan-2-one.
+- **Carboxylic Acids & Esters (6):** Methanoic Acid, Ethanoic Acid,
+  Propanoic Acid, Methyl Methanoate, Methyl Ethanoate, Ethyl Methanoate.
+- **Amines, Nitriles & Biomolecular (5):** Methanamine, Ethanamine,
+  Dimethylamine, Hydrogen Cyanide, Glycine.
 
 Each level includes IUPAC/common names, formula, functional group, category,
 summary, key facts, and external reference links. Open the **Molecule info** tab
@@ -128,9 +117,9 @@ Par equals the number of atoms plus the number of bonds in the target graph.
 
 ```text
 src/
-  data/levels.ts             fourteen blueprints, references, star rules, progression
+  data/levels.ts             50 blueprints, references, star rules, progression
   engine/chemistry.ts        valency, element data, formulas, graph isomorphism
-  engine/chemistry.test.ts   59 Vitest checks
+  engine/chemistry.test.ts   138 Vitest checks
   components/MoleculeCanvas.tsx
   components/CampaignRail.tsx
   components/MissionBrief.tsx  Mission + Molecule info tabs
