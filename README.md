@@ -8,6 +8,8 @@ par. Every tested molecule stays open for free replay.
 No backend, no login, no 3D engine — just a crisp SVG builder with local
 validation and saved campaign progress.
 
+![BondCraft app screenshot](./public/bondcraft-screenshot.png)
+
 ## Run it
 
 ```bash
