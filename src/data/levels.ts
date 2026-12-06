@@ -61,10 +61,9 @@ function createExternalLinks(cid: number, name: string): ExternalLink[] {
   return [
     { label: 'PubChem — ' + name, url: 'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid },
     {
-      label: 'PubChem 3D conformer — ' + name,
-      url: 'https://pubchem.ncbi.nlm.nih.gov/compound/' + cid + '#section=3D-Conformer',
+      label: 'Wikipedia — ' + name,
+      url: 'https://en.wikipedia.org/wiki/Special:Search?search=' + encodeURIComponent(name),
     },
-    { label: 'MolView — Search ' + name, url: 'https://app.molview.com/' },
     { label: 'LibreTexts — Organic Chemistry', url: 'https://chem.libretexts.org/Bookshelves/Organic_Chemistry' },
   ]
 }

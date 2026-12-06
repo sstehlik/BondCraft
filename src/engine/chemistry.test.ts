@@ -617,17 +617,15 @@ describe('level catalogue', () => {
       expect(level.category.length, level.name).toBeGreaterThan(1)
       expect(level.summary.length, level.name).toBeGreaterThan(60)
       expect(level.keyFacts.length, level.name).toBeGreaterThanOrEqual(2)
-      expect(level.externalLinks.length, level.name).toBeGreaterThanOrEqual(2)
+      expect(level.externalLinks).toHaveLength(3)
       const pubChemLink = level.externalLinks[0]
       const referenceName = pubChemLink?.label.replace('PubChem — ', '')
       expect(level.externalLinks).toContainEqual({
-        label: `PubChem 3D conformer — ${referenceName}`,
-        url: `${pubChemLink?.url}#section=3D-Conformer`,
+        label: `Wikipedia — ${referenceName}`,
+        url: `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(referenceName ?? '')}`,
       })
-      expect(level.externalLinks).toContainEqual({
-        label: `MolView — Search ${referenceName}`,
-        url: 'https://app.molview.com/',
-      })
+      expect(level.externalLinks.some((link) => /MolView|PubChem 3D/i.test(link.label))).toBe(false)
+      expect(level.externalLinks.some((link) => link.url.includes('app.molview.com') || link.url.includes('#section=3D-Conformer'))).toBe(false)
       if (level.commonName !== null) {
         expect(level.commonName.length, level.name).toBeGreaterThan(1)
       }
